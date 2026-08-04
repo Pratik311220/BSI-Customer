@@ -3,18 +3,6 @@ name: Custom Playwright Shoot
 on:
   workflow_dispatch:
     inputs:
-      branch:
-        description: 'Branch to checkout'
-        required: true
-        default: 'main'
-        type: choice
-        options:
-          - main
-          - develop
-          - master
-          - staging
-          - qa
-          - current
       environment:
         description: 'Target environment'
         required: true
@@ -40,16 +28,21 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
+    environment: ${{ inputs.environment }}
 
     env:
       TEST_ENV: ${{ inputs.environment }}
-      BASE_URL: ${{ inputs.environment == 'abn' && vars.BASE_URL_ABN || vars.BASE_URL_FAIT }}
+      BASE_URL: ${{ inputs.environment == 'abn' && secrets.BASE_URL_ABN || secrets.BASE_URL_FAIT }}
+      BASE_URL_FAIT: ${{ secrets.BASE_URL_FAIT }}
+      BASE_URL_ABN: ${{ secrets.BASE_URL_ABN }}
+      USER_NAME_FAIT: ${{ secrets.USER_NAME_FAIT }}
+      USER_NAME_ABN: ${{ secrets.USER_NAME_ABN }}
+      PASSWORD_FAIT: ${{ secrets.PASSWORD_FAIT }}
+      PASSWORD_ABN: ${{ secrets.PASSWORD_ABN }}
 
     steps:
-      - name: Checkout selected branch
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.branch == 'current' && github.ref_name || inputs.branch }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

@@ -1,4 +1,4 @@
-import { test } from '../../fixtures/base.fixture';
+import { test } from '../../fixtures/basefixture';
 import { expect } from '@playwright/test';
 
 test.describe('Authentication Flow', () => {

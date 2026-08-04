@@ -5,9 +5,9 @@ export class HomePage extends BasePage{
     private readonly welcomeMessage: Locator;
     private readonly actualWelcomeMsg: String;
     private readonly dropDownBtn: Locator;
-    private readonly cockpitOption: Locator;
-    private readonly customerDataOption: Locator;
-    private readonly serviceOption: Locator;
+    private readonly cockpitView: Locator;
+    private readonly customerDataView: Locator;
+    private readonly serviceView: Locator;
 
     constructor(page: Page) {
         super(page);
@@ -19,9 +19,9 @@ export class HomePage extends BasePage{
         // this.customerDataOption = page.locator('//div[@role="menu"]/div/div[text()="Customer Data"]');
         // this.serviceOption = page.locator('//div[@role="menu"]/div/div[text()="Service"]');
         //this.dropDownBtn = page.getByRole('button', { pressed: true }).filter({ hasText: '' });
-        this.cockpitOption = page.getByRole('menuitem', { name: 'Cockpit' });
-        this.customerDataOption = page.getByRole('menuitem', { name: 'Customer Data' });
-        this.serviceOption = page.getByRole('menuitem', { name: 'Service' });
+        this.cockpitView = page.getByRole('menuitem', { name: 'Cockpit' });
+        this.customerDataView = page.getByRole('menuitem', { name: 'Customer Data' });
+        this.serviceView = page.getByRole('menuitem', { name: 'Service' });
 
     }
     async verifyWelcomeMessage() {
@@ -31,13 +31,13 @@ export class HomePage extends BasePage{
     async clickDropDown() {
         await this.dropDownBtn.click();
     }
-    async clickCockpitOption() {
-        await this.cockpitOption.click();
+    async clickCockpitView() {
+        await this.cockpitView.click();
     }
-    async clickCustomerDataOption() {
-        await this.customerDataOption.click();
+    async clickCustomerDataView() {
+        await this.customerDataView.click();
     }
-    async clickServiceOption() {
-        await this.serviceOption.click();
+    async clickServiceView() {
+        await this.serviceView.click();
     }
 }
