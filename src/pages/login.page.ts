@@ -17,17 +17,18 @@ export class LoginPage extends BasePage {
     this.loginButton = page.getByRole('button', { name: 'Anmelden' });
   }
   async login() {
-    const userName = process.env[`USER_NAME_${process.env.TEST_ENV}`] || process.env.USER_NAME_FAIT || '';
-    const password = process.env[`PASSWORD_${process.env.TEST_ENV}`] || process.env.PASSWORD_FAIT || ''; 
-    await this.type(this.usernameInput, userName);
-    await this.type(this.passwordInput, password);
+    const environmentName = (process.env.TEST_ENV || 'fait').trim().toLowerCase();
+    const userName = process.env[`USER_NAME_${environmentName}`] || process.env[`USER_NAME_${environmentName.toUpperCase()}`] || process.env.USER_NAME_FAIT || '';
+    const password = process.env[`PASSWORD_${environmentName}`] || process.env[`PASSWORD_${environmentName.toUpperCase()}`] || process.env.PASSWORD_FAIT || '';
+    await this.sendKeys(this.usernameInput, userName);
+    await this.sendKeys(this.passwordInput, password);
     await this.click(this.loginButton);
   }
   async invalidLogin() {
     const userName = 'invalid.user@example.com';
     const password = 'WrongPassword123!'; 
-    await this.type(this.usernameInput, userName);
-    await this.type(this.passwordInput, password);
+    await this.sendKeys(this.usernameInput, userName);
+    await this.sendKeys(this.passwordInput, password);
     await this.click(this.loginButton);
   }
-}
+} 

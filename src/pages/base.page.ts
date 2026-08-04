@@ -5,7 +5,7 @@ export class BasePage {
   readonly page: Page;
 
   constructor(page: Page) {
-    page.setDefaultTimeout(50000); // 10 seconds default timeout
+    page.setDefaultTimeout(50000); // 50 seconds default timeout
     this.page = page;
   }
 
@@ -19,7 +19,7 @@ export class BasePage {
     await locator.click();
   }
 
-  async type(locator: Locator, text: string) {
+  async sendKeys(locator: Locator, text: string) {
     await locator.waitFor({ state: 'visible' });
     await locator.fill(text);
   }

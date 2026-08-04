@@ -1,5 +1,8 @@
 //Global Search by Postcode
-import { test } from '../../fixtures/base.fixture';
+
+
+import{test} from '../../../fixtures/basefixture';
+
 import { expect } from '@playwright/test';
 
 test.describe('Global Search by Postcode', () => {
@@ -18,19 +21,19 @@ test.describe('Global Search by Postcode', () => {
         await loginPage.login();
     });
     test('Go to All Customer', async ({ searchPage }) => {
-        await searchPage.searchClick();
+        await searchPage.globalSearchClick();
         await searchPage.clickAlleKunden();
     });
     test('Search by Postcode', async ({ searchPage }) => {
-        await searchPage.searchClick();
+        await searchPage.globalSearchClick();
         await searchPage.clickAlleKunden();
-        await searchPage.enterInSearchInput('31303');
+        await searchPage.enterInSearchInput('31675');
     });
     test('Verify Search results by Postcode', async ({ searchPage }) => {
-        await searchPage.searchClick();
+        await searchPage.globalSearchClick();
         await searchPage.clickAlleKunden();
         //await searchPage.searchByPostcode('31303');
-        await searchPage.enterInSearchInput('31303');
-        await searchPage.verifySearchResultsByPostcode('12362860');
+        await searchPage.enterInSearchInput('31675');
+        await searchPage.verifySearchResultsByPostcode('31675');
     });
 });

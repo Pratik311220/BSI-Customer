@@ -6,7 +6,7 @@ import * as path from 'path';
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 const testEnv = process.env.TEST_ENV?.trim().toLowerCase() || 'fait';
-console.log(`Running tests against environment: ${testEnv}`);
+console.log(`Running tests against environment: ${testEnv}`); 
 
 function getBaseURL(envName: string) {
   switch (envName) {
