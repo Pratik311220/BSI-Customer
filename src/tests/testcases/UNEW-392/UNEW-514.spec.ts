@@ -1,7 +1,7 @@
 
 import { test } from '../../../fixtures/basefixture';
 import { expect } from '@playwright/test';
-
+import searchData from '../../../testdata/searchData.json';
 
 test.describe('Global Search by First Name', () => {
     test.beforeEach('Login', async ({ loginPage }) => {
@@ -28,15 +28,15 @@ test.describe('Global Search by First Name', () => {
         await homePage.clickCustomerDataView();
         await searchPage.clickAlleKunden();
         await searchPage.globalSearchClick();
-        await searchPage.enterInSearchInput('Sonja');
+        await searchPage.enterInGlobalSearchField(searchData.firstName);
     });
     test('Verify Search results by First Name', async({ homePage, searchPage }) => {
         await homePage.clickDropDown();
         await homePage.clickCustomerDataView();
         await searchPage.clickAlleKunden();
         await searchPage.globalSearchClick();
-        await searchPage.enterInSearchInput('Sonja');
-        await searchPage.verifySearchResultsByFirstName('Sonja');
+        await searchPage.enterInGlobalSearchField(searchData.firstName);
+        await searchPage.verifySearchResultsByFirstName(searchData.firstName);
     });
 
 });

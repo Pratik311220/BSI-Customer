@@ -1,5 +1,6 @@
 import { test } from '../../fixtures/basefixture';
 import { expect } from '@playwright/test';
+import searchData from '../../testdata/searchData.json';
 
 
 test.describe('Complete E2E Flow (FAIT)', () => {
@@ -12,11 +13,9 @@ test.describe('Complete E2E Flow (FAIT)', () => {
     //await loginPage.login(userName, password);
     await loginPage.login();
     await expect(page).toHaveURL(/\/bsicrm\/?/);
-
     await homePage.verifyWelcomeMessage();
-
     await searchPage.globalSearchClick();
     await searchPage.verifySearchResults();
-    await searchPage.verifySearchOptions(['Alle Kunden', 'Personen', 'Organisationen', 'Verträge', 'Versicherungsfälle', 'Geschäftsvorfälle', 'Feedback']);
+    await searchPage.verifyMainFolders(searchData.mainFolders);
   });
 });

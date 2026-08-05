@@ -5,7 +5,7 @@ import { BasePage } from "./base.page";
 export class SearchPage extends BasePage {
     private readonly globalSearchButton: Locator;
     private readonly searchResults: Locator;
-    private readonly searchOptions: Locator;
+    private readonly mainFolders: Locator;
     private readonly alleKundenBtn: Locator;
     private readonly suchenInput: Locator;
     private readonly postSearchResults: Locator;
@@ -22,14 +22,10 @@ export class SearchPage extends BasePage {
         super(page);
         this.globalSearchButton = page.locator('//div[@aria-label="Suchen"]//span');
         this.searchResults = page.locator('//div[@role="button"]//span[text()="Alle Kunden"]');
-
-        this.searchOptions = page.locator('//div[@role="button"]//span');
-        //this.searchresultsCount = page.locator('//div[@role="button"]//span[text()="Alle Kunden"]/following-sibling::span');
-        this.searchOptions = page.locator('//div[@class="field alternative with-icon"]//span[@class="label"]');
+        this.mainFolders = page.locator('//div[@class="field alternative with-icon"]//span[@class="label"]');
         this.alleKundenBtn = page.locator('//div[@role="button"]//span[text()="Alle Kunden"]');
         this.suchenInput = page.locator('//input[@class="search-outline-field"]');
-        //this.postSearchResults = page.locator('//span[text()="31303"][1]');
-        this.postSearchResults = page.locator('//div[@role="gridcell"]/span[text()="31675"]');
+        this.postSearchResults = page.locator("//div[@class='table-row'][2]/div[normalize-space(@class)='table-cell white-space-nowrap halign-left']/span[text()='31675'][1]");
         this.firstNameSearchResult = page.locator('(//*[contains(text(), "Sonja")])[1]');
         this.kdnrSearchResult=page.locator('//span[contains(text(),"101564407")]');
         this.kdnrSearchField=page.getByLabel('KDNR');
@@ -48,9 +44,10 @@ export class SearchPage extends BasePage {
         ///await expect(results).toContainText(expectedText);
         await expect(results).toContainText("Alle Kunden");
     }
-    async verifySearchOptions(expectedOptions: string[]) {
-        await expect(this.searchOptions).toHaveCount(expectedOptions.length);
-        const optionsText = await this.searchOptions.allTextContents();
+    async verifyMainFolders(expectedOptions: string[]) {
+        await expect(this.mainFolders).toHaveCount(expectedOptions.length);
+        const optionsText = await this.mainFolders.allTextContents();
+        console.log(optionsText);
         expect(optionsText).toEqual(expectedOptions);
     }
     async clickAlleKunden() {
@@ -61,12 +58,12 @@ export class SearchPage extends BasePage {
     //     await this.type(this.suchenInput, postcode);
     //     //await this.searchButton.click();
     // }
-    async enterInSearchInput(text: string) {
+    async enterInGlobalSearchField(text: string) {
         await this.sendKeys(this.suchenInput, text);
     }
-    async verifySearchResultsByPostcode(expectedText: string) {
-        //const results = this.page.locator(`//div[@role="button"]//span[contains(text(),"${expectedText}")]`);
-        //await expect(results).toBeVisible();
+    async verifySearchResultsByPostcode(expectedText: string){
+
+        //await this.postSearchResults.waitFor({ state: 'visible' });
         await expect(this.postSearchResults).toContainText(expectedText);
     }
     async verifySearchResultsByFirstName(expectedText: string) {
@@ -90,8 +87,6 @@ export class SearchPage extends BasePage {
     async verifySearchResultByCity(expectedText: string)
     {
         
-       
-       //await this.citySearchResult.scrollIntoViewIfNeeded();
        await expect(this.citySearchResult).toContainText(expectedText);
         
     }
@@ -106,7 +101,7 @@ export class SearchPage extends BasePage {
 
     async enterInCityField(expectedText: string)
     {
-        this.citySearchField.fill(expectedText);
+        await this.citySearchField.fill(expectedText);
     }
 
 
