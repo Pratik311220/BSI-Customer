@@ -2,6 +2,7 @@
 import { config } from 'dotenv';
 import { test } from '../../../fixtures/basefixture';
 import { expect } from '@playwright/test';
+import searchData from '../../../testdata/searchData.json';
 
 test.describe('Customer Search Using KDNR',()=>{
       test.beforeEach('Login', async ({ loginPage }) => {
@@ -23,7 +24,7 @@ test.describe('Customer Search Using KDNR',()=>{
         await homePage.clickDropDown();
         await homePage.clickCustomerDataView();
         await searchPage.clickAlleKunden();
-        await searchPage.enterInKDNRSearchField('101564407');
+        await searchPage.enterInKDNRSearchField(searchData.kdnr);
         await searchPage.clickdialogSearchButton();
 
     });
@@ -32,9 +33,9 @@ test.describe('Customer Search Using KDNR',()=>{
         await homePage.clickDropDown();
         await homePage.clickCustomerDataView();
         await searchPage.clickAlleKunden();
-        await searchPage.enterInKDNRSearchField('101564407');
+        await searchPage.enterInKDNRSearchField(searchData.kdnr);
         await searchPage.clickdialogSearchButton();
-        await searchPage.verifySearchResultsByKDNR('101564407');
+        await searchPage.verifySearchResultsByKDNR(searchData.kdnr);
 
     });
 })

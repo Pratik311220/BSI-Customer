@@ -2,6 +2,7 @@
 import { config } from 'dotenv';
 import { test } from '../../../fixtures/basefixture';
 import { expect } from '@playwright/test';
+import searchData from '../../../testdata/searchData.json';
 
 test.describe('Customer Search using City',()=>{
       test.beforeEach('Login', async ({ loginPage }) => {
@@ -23,7 +24,7 @@ test.describe('Customer Search using City',()=>{
         await homePage.clickDropDown();
         await homePage.clickCustomerDataView();
         await searchPage.clickAlleKunden();
-        await searchPage.enterInCityField('Schweinfurt');
+        await searchPage.enterInCityField(searchData.city);
         await searchPage.clickdialogSearchButton();
 
     });
@@ -32,9 +33,9 @@ test.describe('Customer Search using City',()=>{
         await homePage.clickDropDown();
         await homePage.clickCustomerDataView();
         await searchPage.clickAlleKunden();
-        await searchPage.enterInCityField('Schweinfurt');
+        await searchPage.enterInCityField(searchData.city);
         await searchPage.clickdialogSearchButton();
-        await searchPage.verifySearchResultByCity('Schweinfurt');
+        await searchPage.verifySearchResultByCity(searchData.city);
         
         
 

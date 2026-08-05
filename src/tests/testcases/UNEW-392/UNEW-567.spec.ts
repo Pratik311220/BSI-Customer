@@ -1,21 +1,10 @@
 //Global Search by Postcode
-
-
 import{test} from '../../../fixtures/basefixture';
-
 import { expect } from '@playwright/test';
+import searchData from '../../../testdata/searchData.json';
 
 test.describe('Global Search by Postcode', () => {
-//   const userName = process.env[`USER_NAME_${process.env.TEST_ENV}`] || process.env.USER_NAME_FAIT || '';
-//   const password = process.env[`PASSWORD_${process.env.TEST_ENV}`] || process.env.PASSWORD_FAIT || ''; 
-//   test('The global search should be displayed the customer records matching the entered postal code', async ({ loginPage, searchPage }) => {
-//     await loginPage.navigateTo('');
-//     await loginPage.login(userName, password);
-//     await searchPage.searchClick();
-//     await searchPage.clickAlleKunden();
-//     await searchPage.searchByPostcode('31303');
-//     await searchPage.verifySearchResultsByPostcode('124024718');
-//   });
+
     test.beforeEach('Login', async ({ loginPage }) => {
         await loginPage.navigateTo('');
         await loginPage.login();
@@ -27,13 +16,14 @@ test.describe('Global Search by Postcode', () => {
     test('Search by Postcode', async ({ searchPage }) => {
         await searchPage.globalSearchClick();
         await searchPage.clickAlleKunden();
-        await searchPage.enterInSearchInput('31675');
+        await searchPage.enterInGlobalSearchField(searchData.postcode);
     });
-    test('Verify Search results by Postcode', async ({ searchPage }) => {
+    test('Verify Search results by Postcode', async ({ searchPage,homePage }) => {
+        await homePage.clickDropDown();
+        await homePage.clickCustomerDataView();
         await searchPage.globalSearchClick();
         await searchPage.clickAlleKunden();
-        //await searchPage.searchByPostcode('31303');
-        await searchPage.enterInSearchInput('31675');
-        await searchPage.verifySearchResultsByPostcode('31675');
+        await searchPage.enterInGlobalSearchField(searchData.postcode);
+        await searchPage.verifySearchResultsByPostcode(searchData.postcode);
     });
 });
