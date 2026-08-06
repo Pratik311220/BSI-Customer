@@ -9,11 +9,15 @@ test.describe('Global Search by Postcode', () => {
         await loginPage.navigateTo('');
         await loginPage.login();
     });
-    test('Go to All Customer', async ({ searchPage }) => {
+    test('Go to All Customer', async ({ searchPage,homePage }) => {
+        await homePage.clickDropDown();
+        await homePage.clickCustomerDataView();
         await searchPage.globalSearchClick();
         await searchPage.clickAlleKunden();
     });
-    test('Search by Postcode', async ({ searchPage }) => {
+    test('Search by Postcode', async ({ searchPage,homePage }) => {
+        await homePage.clickDropDown();
+        await homePage.clickCustomerDataView();
         await searchPage.globalSearchClick();
         await searchPage.clickAlleKunden();
         await searchPage.enterInGlobalSearchField(searchData.postcode);
