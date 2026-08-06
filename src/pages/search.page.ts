@@ -63,7 +63,7 @@ export class SearchPage extends BasePage {
     }
     async verifySearchResultsByPostcode(expectedText: string){
 
-        //await this.postSearchResults.waitFor({ state: 'visible' });
+        await this.postSearchResults.waitFor({ state: 'visible' });
         await expect(this.postSearchResults).toContainText(expectedText);
     }
     async verifySearchResultsByFirstName(expectedText: string) {

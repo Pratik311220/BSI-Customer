@@ -11,7 +11,7 @@ export class HomePage extends BasePage{
 
     constructor(page: Page) {
         super(page);
-        this.actualWelcomeMsg = "Willkommen Manisha";
+        this.actualWelcomeMsg = "Willkommen Pratik Kakade";
         this.welcomeMessage = page.locator(`//strong[contains(text(),"${this.actualWelcomeMsg}")]`);
         //this.welcomeMessage = page.locator('//strong[contains(text(),"Willkommen Manisha")]');
         this.dropDownBtn = page.locator('//div[@class="action view-menu"]/span');

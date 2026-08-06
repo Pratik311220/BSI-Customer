@@ -23,7 +23,7 @@ test("Verify Playwright Locators", async({page})=>{
     //click on action menu 
     await page.locator('.action.view-menu[role="button"]').click();
 
-    //clikc on menu item
+    //click on menu item
     await page.getByRole('menuitem', { name: 'Customer Data' }).click();
 
     //click on all customers
