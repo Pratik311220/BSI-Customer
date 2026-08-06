@@ -38,7 +38,7 @@ export class SearchPage extends BasePage {
     async globalSearchClick() {
         await this.globalSearchButton.click();
     }
-    //async verifySearchResults(expectedText: string) 
+    
     async verifySearchResults(){
         const results = this.searchResults;
         ///await expect(results).toContainText(expectedText);
@@ -53,19 +53,15 @@ export class SearchPage extends BasePage {
     async clickAlleKunden() {
         await this.alleKundenBtn.click();
     }
-    // async searchByPostcode(postcode: string) {
-    //     //const searchInput = this.suchenInput;
-    //     await this.type(this.suchenInput, postcode);
-    //     //await this.searchButton.click();
-    // }
+    
     async enterInGlobalSearchField(text: string) {
         await this.sendKeys(this.suchenInput, text);
     }
+    
     async verifySearchResultsByPostcode(expectedText: string){
-
-        await this.postSearchResults.waitFor({ state: 'visible' });
         await expect(this.postSearchResults).toContainText(expectedText);
     }
+    
     async verifySearchResultsByFirstName(expectedText: string) {
         await expect(this.firstNameSearchResult).toContainText(expectedText);
     }
