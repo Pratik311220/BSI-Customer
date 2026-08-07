@@ -1,4 +1,4 @@
-//Customer Search using KDNR
+//Customer Search using city
 import { config } from 'dotenv';
 import { test } from '../../../fixtures/basefixture';
 import { expect } from '@playwright/test';
@@ -17,25 +17,25 @@ test.describe('Customer Search using City',()=>{
     
         await homePage.clickDropDown();
         await homePage.clickCustomerDataView();
-        await searchPage.clickAlleKunden();
+        await searchPage.clickVersicherungsfälle();
     });
     
-    test('Enter City in the City field and Search',async({homePage,searchPage})=>{
+    test('Enter LSNR in the LSNR field and Search',async({homePage,searchPage})=>{
         await homePage.clickDropDown();
         await homePage.clickCustomerDataView();
-        await searchPage.clickAlleKunden();
-        await searchPage.enterInCityField(searchData.city);
+        await searchPage.clickVersicherungsfälle();
+        await searchPage.enterInLSNRSearchField(searchData.lsnr);
         await searchPage.clickdialogSearchButton();
 
     });
     
-    test('Verify Search Result by City',async({homePage,searchPage})=>{
+    test('Verify Search Result by LSNR',async({homePage,searchPage})=>{
         await homePage.clickDropDown();
         await homePage.clickCustomerDataView();
-        await searchPage.clickAlleKunden();
-        await searchPage.enterInCityField(searchData.city);
+        await searchPage.clickVersicherungsfälle();
+        await searchPage.enterInLSNRSearchField(searchData.lsnr);
         await searchPage.clickdialogSearchButton();
-        await searchPage.verifySearchResultByCity(searchData.city);
+        await searchPage.verifySearchResultByLSNR(searchData.lsnr);
         
         
 

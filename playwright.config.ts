@@ -28,8 +28,8 @@ export default defineConfig({
   //fullyParallel: true,
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
-  //retries: process.env.CI ? 1 : 0,
-  retries: 1,
+  retries: process.env.CI ? 1 : 0,
+  //retries: 1,
   workers: '80%', //use all available CPU cores, but leave some free for other processes. Adjust as needed.
   //workers: process.env.CI ? 4 : undefined,
   reporter: [
