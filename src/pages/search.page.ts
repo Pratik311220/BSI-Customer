@@ -12,14 +12,16 @@ export class SearchPage extends BasePage {
     private readonly firstNameSearchResult: Locator;
     private readonly kdnrSearchResult: Locator;
     //private readonly searchresultsCount: Locator;
-    private kdnrSearchField: Locator;
-    private dialogSearchButton:Locator;
-    private citySearchResult: Locator;
-    private citySearchField: Locator;
-    private scrollbar: Locator;
-    private lsnrSearchField: Locator;
-    private lsnrSearchResult: Locator;
-    private versicherungsfälleBtn: Locator;
+    private readonly kdnrSearchField: Locator;
+    private readonly dialogSearchButton:Locator;
+    private readonly citySearchResult: Locator;
+    private readonly citySearchField: Locator;
+    private readonly scrollbar: Locator;
+    private readonly lsnrSearchField: Locator;
+    private readonly lsnrSearchResult: Locator;
+    private readonly versicherungsfälleBtn: Locator;
+    private readonly vsnrSearchResult: Locator;
+    
 
     constructor(page: Page) {
         super(page);
@@ -39,6 +41,7 @@ export class SearchPage extends BasePage {
         this.lsnrSearchField=page.getByLabel('LSNR');
         this.versicherungsfälleBtn=page.locator('//div[@role="button"]//span[text()="Versicherungsfälle"]');
         this.lsnrSearchResult=page.getByRole('gridcell',{name:'46098005140'});
+        this.vsnrSearchResult=page.locator('//*[contains(text(), "1500328633")][1]');
 
     }
     async globalSearchClick() {
@@ -109,6 +112,12 @@ export class SearchPage extends BasePage {
     {
         
        await expect(this.lsnrSearchResult).toContainText(expectedText);
+    }
+
+    async verifySearchResultByVSNR(expectedText: string)
+    {
+        
+       await expect(this.vsnrSearchResult).toContainText(expectedText);
     }
 
     // async moveScrollbar(){
