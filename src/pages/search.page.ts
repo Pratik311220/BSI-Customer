@@ -17,6 +17,9 @@ export class SearchPage extends BasePage {
     private citySearchResult: Locator;
     private citySearchField: Locator;
     private scrollbar: Locator;
+    private lsnrSearchField: Locator;
+    private lsnrSearchResult: Locator;
+    private versicherungsfälleBtn: Locator;
 
     constructor(page: Page) {
         super(page);
@@ -33,12 +36,15 @@ export class SearchPage extends BasePage {
         this.citySearchResult=page.locator("//div[contains(@class,'table-row first')]/div/span[text()='Schweinfurt']");
         this.citySearchField= page.getByRole('textbox', { name: 'PLZ/Ort' }).nth(1);
         this.scrollbar=page.locator('//div[normalize-space(@class) ="scrollbar-thumb-handle x-axis"]');
+        this.lsnrSearchField=page.getByLabel('LSNR');
+        this.versicherungsfälleBtn=page.locator('//div[@role="button"]//span[text()="Versicherungsfälle"]');
+        this.lsnrSearchResult=page.getByRole('gridcell',{name:'46098005140'});
 
     }
     async globalSearchClick() {
         await this.globalSearchButton.click();
     }
-    //async verifySearchResults(expectedText: string) 
+    
     async verifySearchResults(){
         const results = this.searchResults;
         ///await expect(results).toContainText(expectedText);
@@ -53,19 +59,38 @@ export class SearchPage extends BasePage {
     async clickAlleKunden() {
         await this.alleKundenBtn.click();
     }
-    // async searchByPostcode(postcode: string) {
-    //     //const searchInput = this.suchenInput;
-    //     await this.type(this.suchenInput, postcode);
-    //     //await this.searchButton.click();
-    // }
+
+     async clickVersicherungsfälle() {
+        await this.versicherungsfälleBtn.click();
+    }
+
+     async clickdialogSearchButton(){
+      await this.dialogSearchButton.click();
+    }
+    
     async enterInGlobalSearchField(text: string) {
         await this.sendKeys(this.suchenInput, text);
     }
-    async verifySearchResultsByPostcode(expectedText: string){
+    
+    async enterInKDNRSearchField(expectedText: string){
+       await this.kdnrSearchField.fill(expectedText);
+    }
 
-        await this.postSearchResults.waitFor({ state: 'visible' });
+    async enterInCityField(expectedText: string)
+    {
+        await this.citySearchField.fill(expectedText);
+    }
+
+    async enterInLSNRSearchField(expectedText: string)
+    {
+        await this.lsnrSearchField.fill(expectedText);
+    }
+
+
+    async verifySearchResultsByPostcode(expectedText: string){
         await expect(this.postSearchResults).toContainText(expectedText);
     }
+    
     async verifySearchResultsByFirstName(expectedText: string) {
         await expect(this.firstNameSearchResult).toContainText(expectedText);
     }
@@ -74,21 +99,16 @@ export class SearchPage extends BasePage {
         await expect(this.kdnrSearchResult).toContainText(expectedText);
     }
 
-    async enterInKDNRSearchField(expectedText: string){
-       await this.kdnrSearchField.fill(expectedText);
-
-    }
-
-    async clickdialogSearchButton(){
-      await this.dialogSearchButton.click();
-    }
-
-
     async verifySearchResultByCity(expectedText: string)
     {
         
        await expect(this.citySearchResult).toContainText(expectedText);
+    }
+
+    async verifySearchResultByLSNR(expectedText: string)
+    {
         
+       await expect(this.lsnrSearchResult).toContainText(expectedText);
     }
 
     // async moveScrollbar(){
@@ -99,10 +119,7 @@ export class SearchPage extends BasePage {
     //     await this.scrollbar.scrollIntoViewIfNeeded()
     // }
 
-    async enterInCityField(expectedText: string)
-    {
-        await this.citySearchField.fill(expectedText);
-    }
+    
 
 
     // async verifySearchResultsCount(expectedCount: number) {
