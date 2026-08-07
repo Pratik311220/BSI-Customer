@@ -41,7 +41,7 @@ export class SearchPage extends BasePage {
         this.lsnrSearchField=page.getByLabel('LSNR');
         this.versicherungsfälleBtn=page.locator('//div[@role="button"]//span[text()="Versicherungsfälle"]');
         this.lsnrSearchResult=page.getByRole('gridcell',{name:'46098005140'});
-        this.vsnrSearchResult=page.locator('//*[contains(text(), "1500328633")][1]');
+        this.vsnrSearchResult=page.getByRole('gridcell',{name:"Holdger Ytlyqxygdqyolotkxfu I42trhw"});
 
     }
     async globalSearchClick() {
