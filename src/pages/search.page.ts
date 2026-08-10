@@ -21,6 +21,8 @@ export class SearchPage extends BasePage {
     private readonly lsnrSearchResult: Locator;
     private readonly versicherungsfälleBtn: Locator;
     private readonly vsnrSearchResult: Locator;
+    private readonly verträgeBtn: Locator;
+    private readonly vsnrSearchField:Locator;
     
 
     constructor(page: Page) {
@@ -41,7 +43,10 @@ export class SearchPage extends BasePage {
         this.lsnrSearchField=page.getByLabel('LSNR');
         this.versicherungsfälleBtn=page.locator('//div[@role="button"]//span[text()="Versicherungsfälle"]');
         this.lsnrSearchResult=page.getByRole('gridcell',{name:'46098005140'});
-        this.vsnrSearchResult=page.getByRole('gridcell',{name:"Holdger Ytlyqxygdqyolotkxfu I42trhw"});
+        //this.vsnrSearchResult=page.getByRole('gridcell',{name:"Holdger Ytlyqxygdqyolotkxfu I42trhw"});
+        this.vsnrSearchResult=page.locator('//div[@role="gridcell"]/span[text()="Holdger Ytlyqxygdqyolotkxfu I42trhw"]');
+        this.verträgeBtn=page.locator('//div[@role="button"]//span[text()="Verträge"]');
+        this.vsnrSearchField=page.getByLabel('VSNR');
 
     }
     async globalSearchClick() {
@@ -118,6 +123,14 @@ export class SearchPage extends BasePage {
     {
         
        await expect(this.vsnrSearchResult).toContainText(expectedText);
+    }
+
+     async clickVerträgeBtn() {
+        await this.verträgeBtn.click();
+    }
+    async enterInVSNRSearchField(expectedText: string)
+    {
+        await this.vsnrSearchField.fill(expectedText);
     }
 
     // async moveScrollbar(){

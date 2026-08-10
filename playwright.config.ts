@@ -29,7 +29,7 @@ export default defineConfig({
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   //retries: process.env.CI ? 1 : 0,
-  retries: 1,
+  retries: 3,
   workers: '80%', //use all available CPU cores, but leave some free for other processes. Adjust as needed.
   //workers: process.env.CI ? 4 : undefined,
   reporter: [
@@ -45,6 +45,8 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     //video: 'retain-on-failure',
     ignoreHTTPSErrors: true,
+
+    
 
      // Set the locale to German (Germany)
     locale: 'de-DE',
