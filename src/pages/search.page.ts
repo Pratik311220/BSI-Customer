@@ -12,14 +12,18 @@ export class SearchPage extends BasePage {
     private readonly firstNameSearchResult: Locator;
     private readonly kdnrSearchResult: Locator;
     //private readonly searchresultsCount: Locator;
-    private kdnrSearchField: Locator;
-    private dialogSearchButton:Locator;
-    private citySearchResult: Locator;
-    private citySearchField: Locator;
-    private scrollbar: Locator;
-    private lsnrSearchField: Locator;
-    private lsnrSearchResult: Locator;
-    private versicherungsfälleBtn: Locator;
+    private readonly kdnrSearchField: Locator;
+    private readonly dialogSearchButton:Locator;
+    private readonly citySearchResult: Locator;
+    private readonly citySearchField: Locator;
+    private readonly scrollbar: Locator;
+    private readonly lsnrSearchField: Locator;
+    private readonly lsnrSearchResult: Locator;
+    private readonly versicherungsfälleBtn: Locator;
+    private readonly vsnrSearchResult: Locator;
+    private readonly verträgeBtn: Locator;
+    private readonly vsnrSearchField:Locator;
+    
 
     constructor(page: Page) {
         super(page);
@@ -39,6 +43,10 @@ export class SearchPage extends BasePage {
         this.lsnrSearchField=page.getByLabel('LSNR');
         this.versicherungsfälleBtn=page.locator('//div[@role="button"]//span[text()="Versicherungsfälle"]');
         this.lsnrSearchResult=page.getByRole('gridcell',{name:'46098005140'});
+        //this.vsnrSearchResult=page.getByRole('gridcell',{name:"Holdger Ytlyqxygdqyolotkxfu I42trhw"});
+        this.vsnrSearchResult=page.locator('//div[@role="gridcell"]/span[text()="Holdger Ytlyqxygdqyolotkxfu I42trhw"]');
+        this.verträgeBtn=page.locator('//div[@role="button"]//span[text()="Verträge"]');
+        this.vsnrSearchField=page.getByLabel('VSNR');
 
     }
     async globalSearchClick() {
@@ -109,6 +117,20 @@ export class SearchPage extends BasePage {
     {
         
        await expect(this.lsnrSearchResult).toContainText(expectedText);
+    }
+
+    async verifySearchResultByVSNR(expectedText: string)
+    {
+        
+       await expect(this.vsnrSearchResult).toContainText(expectedText);
+    }
+
+     async clickVerträgeBtn() {
+        await this.verträgeBtn.click();
+    }
+    async enterInVSNRSearchField(expectedText: string)
+    {
+        await this.vsnrSearchField.fill(expectedText);
     }
 
     // async moveScrollbar(){
