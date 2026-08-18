@@ -24,6 +24,15 @@ export class HomePage extends BasePage{
         this.serviceView = page.getByRole('menuitem', { name: 'Service' });
 
     }
+
+    async navigateToDashboard() {
+    const dashboardUrl = process.env.DASHBOARD_URL;
+    if (!dashboardUrl) {
+      throw new Error('DASHBOARD_URL is not set in .env — check your environment configuration.');
+    }
+    await this.navigateTo(dashboardUrl); // reuses BasePage.navigateTo, which already does waitUntil: 'domcontentloaded'
+  }
+
     async verifyWelcomeMessage() {
         console.log(`${this.welcomeMessage}`);
         await expect(this.welcomeMessage).toBeVisible({timeout: 30000});

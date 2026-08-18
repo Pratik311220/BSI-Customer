@@ -35,10 +35,9 @@ import searchData from '../../../testdata/searchData.json';
 
 test.describe('Global Search by Postcode', () => {
 
-    test.beforeEach('Login and navigate to Customer Data View', async ({ loginPage, homePage, searchPage }) => {
-        await test.step('Login to application', async () => {
-            await loginPage.navigateTo('');
-            await loginPage.login();
+    test.beforeEach('Login and navigate to Customer Data View', async ({ loginPage, homePage, searchPage,page }) => {
+        await test.step('Navigate to dashbaord page', async () => {
+            await homePage.navigateToDashboard();
         });
 
         await test.step('Navigate to All Customer view', async () => {

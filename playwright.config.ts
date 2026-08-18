@@ -11,9 +11,9 @@ console.log(`Running tests against environment: ${testEnv}`);
 function getBaseURL(envName: string) {
   switch (envName) {
     case 'abn':
-      return process.env.BASE_URL_ABN || 'https://abn.example.com';
+      return process.env.BASE_URL_ABN || 'https://int.ergo.bsi.cloud/bsicrm/login';
     case 'fait':
-      return process.env.BASE_URL_FAIT || 'https://fait.example.com';
+      return process.env.BASE_URL_FAIT || 'https://test.ergo.bsi.cloud/bsicrm/login';
     default:
       return process.env.BASE_URL || 'https://example.com';
   }
@@ -75,8 +75,17 @@ export default defineConfig({
     // },
 
     {
+      name: 'setup',
+      testMatch: /auth\.setup\.ts/,
+    },
+
+    {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: '.auth/user.json',
+      },
+      dependencies: ['setup'],
     },
     // {
     //   name: 'firefox',
