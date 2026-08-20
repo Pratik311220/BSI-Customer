@@ -3,48 +3,18 @@ import{test} from '../../../fixtures/basefixture';
 import { expect } from '@playwright/test';
 import searchData from '../../../testdata/searchData.json';
 
-// test.describe('Global Search by Postcode', () => {
-
-//     test.beforeEach('Login', async ({ loginPage }) => {
-//         await loginPage.navigateTo('');
-//         await loginPage.login();
-//     });
-//     test('Go to All Customer', async ({ searchPage,homePage }) => {
-//         await homePage.clickDropDown();
-//         await homePage.clickCustomerDataView();
-//         await searchPage.globalSearchClick();
-//         await searchPage.clickAlleKunden();
-//     });
-//     test('Search by Postcode', async ({ searchPage,homePage }) => {
-//         await homePage.clickDropDown();
-//         await homePage.clickCustomerDataView();
-//         await searchPage.globalSearchClick();
-//         await searchPage.clickAlleKunden();
-//         await searchPage.enterInGlobalSearchField(searchData.postcode);
-//     });
-//     test('Verify Search results by Postcode', async ({ searchPage,homePage }) => {
-//         await homePage.clickDropDown();
-//         await homePage.clickCustomerDataView();
-//         await searchPage.globalSearchClick();
-//         await searchPage.clickAlleKunden();
-//         await searchPage.enterInGlobalSearchField(searchData.postcode);
-//         await searchPage.verifySearchResultsByPostcode(searchData.postcode);
-//     });
-// });
-
-
 test.describe('Global Search by Postcode', () => {
 
-    test.beforeEach('Login and navigate to Customer Data View', async ({ loginPage, homePage, searchPage,page }) => {
+    test.beforeEach('Login and navigate to Customer Data View', async ({ homePage, searchPage }) => {
         await test.step('Navigate to dashbaord page', async () => {
             await homePage.navigateToDashboard();
         });
 
-        await test.step('Navigate to All Customer view', async () => {
+        await test.step('Navigate to Global Search', async () => {
             await homePage.clickDropDown();
             await homePage.clickCustomerDataView();
             await searchPage.globalSearchClick();
-            await searchPage.clickAlleKunden();
+            
         });
     });
 
@@ -52,6 +22,10 @@ test.describe('Global Search by Postcode', () => {
 
         await test.step(`Search using postcode: ${searchData.postcode}`, async () => {
             await searchPage.enterInGlobalSearchField(searchData.postcode);
+        });
+
+        await test.step('Open All Customer (Alle Kunden)', async () => {
+            await searchPage.clickAlleKunden();
         });
 
         await test.step('Verify search results match the searched postcode', async () => {

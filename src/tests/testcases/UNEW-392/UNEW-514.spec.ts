@@ -1,42 +1,37 @@
-
 import { test } from '../../../fixtures/basefixture';
 import { expect } from '@playwright/test';
 import searchData from '../../../testdata/searchData.json';
 
 test.describe('Global Search by First Name', () => {
-    test.beforeEach('Login', async ({ loginPage }) => {
-        await loginPage.navigateTo('');
-        await loginPage.login();
+
+    test.beforeEach('Navigate to All Customer view', async ({ homePage, searchPage }) => {
+        await test.step('Navigate to dashboard page', async () => {
+            await homePage.navigateToDashboard();
+        });
+
+        await test.step('Open Customer Data view', async () => {
+            await homePage.clickDropDown();
+            await homePage.clickCustomerDataView();
+        });
+
+        await test.step('Open All Customer (Alle Kunden)', async () => {
+            await searchPage.clickAlleKunden();
+        });
     });
-    test('Navigate to Customer Data', async({ homePage }) => {
-        await homePage.clickDropDown();
-        await homePage.clickCustomerDataView();
-    });
-    test('Go to All Customer', async ({ homePage, searchPage }) => {
-        await homePage.clickDropDown();
-        await homePage.clickCustomerDataView();
-        await searchPage.clickAlleKunden();
-    });
-    test('Click on Global Search', async({ homePage, searchPage }) => {
-        await homePage.clickDropDown();
-        await homePage.clickCustomerDataView();
-        await searchPage.clickAlleKunden();
-        await searchPage.globalSearchClick();
-    });
-    test('Search by First Name', async({ homePage, searchPage }) => {
-        await homePage.clickDropDown();
-        await homePage.clickCustomerDataView();
-        await searchPage.clickAlleKunden();
-        await searchPage.globalSearchClick();
-        await searchPage.enterInGlobalSearchField(searchData.firstName);
-    });
-    test('Verify Search results by First Name', async({ homePage, searchPage }) => {
-        await homePage.clickDropDown();
-        await homePage.clickCustomerDataView();
-        await searchPage.clickAlleKunden();
-        await searchPage.globalSearchClick();
-        await searchPage.enterInGlobalSearchField(searchData.firstName);
-        await searchPage.verifySearchResultsByFirstName(searchData.firstName);
+
+    test('should search customer via Global Search by First Name and return matching results', async ({ searchPage }) => {
+
+        await test.step('Open Global Search', async () => {
+            await searchPage.globalSearchClick();
+        });
+
+        await test.step(`Search using First Name: ${searchData.firstName}`, async () => {
+            await searchPage.enterInGlobalSearchField(searchData.firstName);
+        });
+
+        await test.step('Verify search results match the searched First Name', async () => {
+            await searchPage.verifySearchResultsByFirstName(searchData.firstName);
+        });
     });
 
 });

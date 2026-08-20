@@ -6,10 +6,10 @@ import searchData from '../../../testdata/searchData.json';
 test.describe('Customer Search Using KDNR', () => {
 
     test.beforeEach('Navigate to All Customer view', async ({ homePage, searchPage }) => {
-        await test.step('Navigate to Dashboard', async () => {
+       await test.step('Navigate to dashbaord page', async () => {
             await homePage.navigateToDashboard();
         });
-
+        
         await test.step('Open Customer Data view', async () => {
             await homePage.clickDropDown();
             await homePage.clickCustomerDataView();

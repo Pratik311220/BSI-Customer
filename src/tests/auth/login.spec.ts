@@ -6,8 +6,10 @@ test.describe('Authentication Flow', () => {
   // This suite tests login itself, so it must NOT reuse the shared authenticated session
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  test.beforeEach(async ({ loginPage,page }) => {
-    page.goto(process.env.DASHBOARD_URL!)
+  test.beforeEach(async ({ loginPage }) => {
+    //page.goto(process.env.DASHBOARD_URL!)
+    await loginPage.navigateTo('');
+
   });
 
   test('Should successfully log in with valid credentials', async ({ loginPage, page }) => {

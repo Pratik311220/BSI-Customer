@@ -2,7 +2,7 @@
   "cookies": [
     {
       "name": "BSICRM_ID",
-      "value": "75a4f78d143bd1a2d37e54f0e059043e|af5aea422a278c026860b138f97577c2",
+      "value": "356e963d6d6e713678f2956ed1630800|af5aea422a278c026860b138f97577c2",
       "domain": "test.ergo.bsi.cloud",
       "path": "/bsicrm/",
       "expires": -1,
@@ -12,7 +12,7 @@
     },
     {
       "name": "JSESSIONID",
-      "value": "node08j4x2a5q9b5zmjb5yn7xdyd31940.node0",
+      "value": "node092q234u1zu2x11u3wqdcfdxez1311.node0",
       "domain": "test.ergo.bsi.cloud",
       "path": "/bsicrm/",
       "expires": -1,
@@ -25,7 +25,7 @@
       "value": "de-DE",
       "domain": "test.ergo.bsi.cloud",
       "path": "/bsicrm",
-      "expires": 1789640527.233429,
+      "expires": 1789814853.951112,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
@@ -35,7 +35,7 @@
       "value": "bsi",
       "domain": "test.ergo.bsi.cloud",
       "path": "/bsicrm",
-      "expires": 1789640527.233557,
+      "expires": 1789814853.951294,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"

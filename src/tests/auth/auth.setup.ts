@@ -1,23 +1,4 @@
-// tests/auth/auth.setup.ts
-// import { test as setup } from '../../fixtures/basefixture';
-// import path from 'path';
-// import fs from 'fs';
 
-// const authFile = path.join(process.cwd(), '.auth', 'user.json');
-// const sessionStorageFile = path.join(process.cwd(), '.auth', 'sessionStorage.json');
-
-// setup('authenticate', async ({ page, loginPage }) => {
-//   await loginPage.navigateTo('');
-//   await loginPage.login();
-//   await page.getByText('Willkommen Pratik Kakade!').waitFor({ state: 'visible' });
-
-//   fs.mkdirSync(path.dirname(authFile), { recursive: true });
-//   await page.context().storageState({ path: authFile });
-
-//   // Capture sessionStorage separately (not covered by storageState)
-//   const sessionStorage = await page.evaluate(() => JSON.stringify(window.sessionStorage));
-//   fs.writeFileSync(sessionStorageFile, sessionStorage);
-// });
 
 import { test as setup } from '../../fixtures/basefixture';
 import path from 'path';

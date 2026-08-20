@@ -1,43 +1,35 @@
 //Verify Customer using LSNR
-import { config } from 'dotenv';
 import { test } from '../../../fixtures/basefixture';
 import { expect } from '@playwright/test';
 import searchData from '../../../testdata/searchData.json';
 
-test.describe('Find Customer using LSNR',()=>{
-      test.beforeEach('Login', async ({ loginPage }) => {
-        await loginPage.navigateTo('');
-        await loginPage.login();
-    });
-    test('Navigate to Customer Data', async({ homePage }) => {
-        await homePage.clickDropDown();
-        await homePage.clickCustomerDataView();
-    });
-    test('Go to Versicherungsfälle tab', async ({ searchPage,homePage }) => {
-    
-        await homePage.clickDropDown();
-        await homePage.clickCustomerDataView();
-        await searchPage.clickVersicherungsfälle();
+test.describe('Find Customer using LSNR', () => {
+
+    test.beforeEach('Navigate to Versicherungsfälle tab', async ({ homePage, searchPage }) => {
+        await test.step('Navigate to dashboard page', async () => {
+            await homePage.navigateToDashboard();
+        });
+
+        await test.step('Open Customer Data view', async () => {
+            await homePage.clickDropDown();
+            await homePage.clickCustomerDataView();
+        });
+
+        await test.step('Open Versicherungsfälle tab', async () => {
+            await searchPage.clickVersicherungsfälle();
+        });
     });
 
-    test('Enter LSNR in the LSNR field and Search',async({homePage,searchPage})=>{
-        await homePage.clickDropDown();
-        await homePage.clickCustomerDataView();
-        await searchPage.clickVersicherungsfälle();
-        await searchPage.enterInLSNRSearchField(searchData.lsnr);
-        await searchPage.clickdialogSearchButton();
-       
+    test('should search customer by LSNR and return matching results', async ({ searchPage }) => {
+
+        await test.step(`Search using LSNR: ${searchData.lsnr}`, async () => {
+            await searchPage.enterInLSNRSearchField(searchData.lsnr);
+            await searchPage.clickdialogSearchButton();
+        });
+
+        await test.step('Verify search results match the searched LSNR', async () => {
+            await searchPage.verifySearchResultByLSNR(searchData.lsnr);
+        });
     });
-
-    test('Verify Customer results by using LSNR',async({homePage,searchPage})=>{
-        await homePage.clickDropDown();
-        await homePage.clickCustomerDataView();
-        await searchPage.clickVersicherungsfälle();
-        await searchPage.enterInLSNRSearchField(searchData.lsnr);
-        await searchPage.clickdialogSearchButton();
-        await searchPage.verifySearchResultByLSNR(searchData.lsnr);
-
-    });
-
 
 });
