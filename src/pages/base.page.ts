@@ -13,11 +13,17 @@ export class BasePage {
     await this.page.goto(url, { waitUntil: 'domcontentloaded' });
   }
 
+  // async click(locator: Locator) {
+  //   await locator.waitFor({ state: 'visible' });
+  //   //await this.page.waitForTimeout(30000); // Add a short delay to ensure the element is fully interactable
+  //   await locator.click();
+  // }
+
   async click(locator: Locator) {
-    await locator.waitFor({ state: 'visible' });
-    //await this.page.waitForTimeout(30000); // Add a short delay to ensure the element is fully interactable
-    await locator.click();
-  }
+  await locator.waitFor({ state: 'visible' });
+  await this.page.locator('.glasspane.busy').waitFor({ state: 'hidden', timeout: 15000 }).catch(() => {});
+  await locator.click();
+}
 
   async sendKeys(locator: Locator, text: string) {
     await locator.waitFor({ state: 'visible' });
