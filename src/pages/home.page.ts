@@ -25,7 +25,7 @@ export class HomePage extends BasePage{
     }
 
     async navigateToDashboard() {
-    const dashboardUrl = process.env.DASHBOARD_URL;
+    const dashboardUrl = process.env.DASHBOARD_URL_FAIT;
     if (!dashboardUrl) {
       throw new Error('DASHBOARD_URL is not set in .env — check your environment configuration.');
     }
