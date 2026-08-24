@@ -39,6 +39,7 @@ jobs:
       USER_NAME_ABN: ${{ secrets.USER_NAME_ABN }}
       PASSWORD_FAIT: ${{ secrets.PASSWORD_FAIT }}
       PASSWORD_ABN: ${{ secrets.PASSWORD_ABN }}
+      DASHBOARD_URL_FAIT: ${{ secrets.DASHBOARD_URL_FAIT }}
 
     steps:
       - name: Checkout repository
