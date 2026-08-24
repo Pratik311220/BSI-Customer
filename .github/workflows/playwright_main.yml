@@ -23,6 +23,7 @@ jobs:
         BASE_URL_FAIT: ${{ secrets.BASE_URL_FAIT }}
         USER_NAME_FAIT: ${{ secrets.USER_NAME_FAIT }}
         PASSWORD_FAIT: ${{ secrets.PASSWORD_FAIT }} 
+        DASHBOARD_URL_FAIT: ${{ secrets.DASHBOARD_URL_FAIT }}
       run: npx playwright test
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}

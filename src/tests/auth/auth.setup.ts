@@ -18,7 +18,6 @@ setup.describe('Authentication Setup', () => {
     });
 
     await setup.step('Verify login success', async () => {
-      //await page.getByText('Willkommen Pratik Kakade!').waitFor({ state: 'visible' });
       await page.getByText(/Willkommen .+!/).waitFor({ state: 'visible' });
       
     });
