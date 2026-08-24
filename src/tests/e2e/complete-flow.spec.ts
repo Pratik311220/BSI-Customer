@@ -9,9 +9,10 @@ test.describe('Complete E2E Flow (FAIT)', () => {
   const password = process.env[`PASSWORD_${environmentName}`] || process.env[`PASSWORD_${environmentName.toUpperCase()}`] || process.env.PASSWORD_FAIT || '';
 
   test('Login -> Home -> Search flow', async ({ loginPage, homePage, searchPage, page }) => {
-    await loginPage.navigateTo('');
+    //await loginPage.navigateTo('');
+    await homePage.navigateToDashboard();
     //await loginPage.login(userName, password);
-    await loginPage.login();
+    //await loginPage.login();
     await expect(page).toHaveURL(/\/bsicrm\/?/);
     await homePage.verifyWelcomeMessage();
     await searchPage.globalSearchClick();

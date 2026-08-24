@@ -4,9 +4,10 @@ import { expect } from '@playwright/test';
 import searchData from '../../../testdata/searchData.json';
 
 test.describe('Customer Search by Global Search using KDNR', () => {
-    test.beforeEach('Login', async ({ loginPage }) => {
-        await loginPage.navigateTo('');
-        await loginPage.login();
+   test.beforeEach('Login', async ({ loginPage,homePage }) => {
+        await test.step('Navigate to dashbaord page', async () => {
+            await homePage.navigateToDashboard();
+        });
     });
     test('Navigate to Customer Data', async({ homePage }) => {
         await homePage.clickDropDown();

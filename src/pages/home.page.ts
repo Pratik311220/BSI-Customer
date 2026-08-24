@@ -3,7 +3,6 @@ import { BasePage } from "./base.page";
 
 export class HomePage extends BasePage{
     private readonly welcomeMessage: Locator;
-    private readonly actualWelcomeMsg: String;
     private readonly dropDownBtn: Locator;
     private readonly cockpitView: Locator;
     private readonly customerDataView: Locator;
@@ -11,8 +10,8 @@ export class HomePage extends BasePage{
 
     constructor(page: Page) {
         super(page);
-        this.actualWelcomeMsg = "Willkommen Pratik Kakade";
-        this.welcomeMessage = page.locator(`//strong[contains(text(),"${this.actualWelcomeMsg}")]`);
+        
+        this.welcomeMessage = page.locator('//strong[contains(text(),"Willkommen")]');
         //this.welcomeMessage = page.locator('//strong[contains(text(),"Willkommen Manisha")]');
         this.dropDownBtn = page.locator('//div[@class="action view-menu"]/span');
         // this.cockpitOption = page.locator('//div[@role="menu"]/div/div[text()="Cockpit"]');
@@ -24,10 +23,23 @@ export class HomePage extends BasePage{
         this.serviceView = page.getByRole('menuitem', { name: 'Service' });
 
     }
-    async verifyWelcomeMessage() {
-        console.log(`${this.welcomeMessage}`);
-        await expect(this.welcomeMessage).toBeVisible({timeout: 30000});
+
+    async navigateToDashboard() {
+    const dashboardUrl = process.env.DASHBOARD_URL;
+    if (!dashboardUrl) {
+      throw new Error('DASHBOARD_URL is not set in .env — check your environment configuration.');
     }
+    await this.navigateTo(dashboardUrl); // reuses BasePage.navigateTo, which already does waitUntil: 'domcontentloaded'
+  }
+
+    async verifyWelcomeMessage(expectedName?: string) {
+    if (expectedName) {
+        const namedWelcome = this.page.locator(`//strong[contains(text(),"Willkommen ${expectedName}")]`);
+        await expect(namedWelcome).toBeVisible({ timeout: 30000 });
+    } else {
+        await expect(this.welcomeMessage).toBeVisible({ timeout: 30000 });
+    }
+}
     async clickDropDown() {
         await this.dropDownBtn.click();
     }

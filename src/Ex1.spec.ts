@@ -13,7 +13,7 @@ test("Verify Playwright Locators", async({page})=>{
     await page.getByPlaceholder("Benutzer").fill("10020910@ergo.com");
 
     //using getByPlaceholder()
-    await page.getByPlaceholder("Passwort").fill("Pk@311220#ergo");
+    await page.getByPlaceholder("Passwort").fill("Abc1234567890!");
 
     //using getByRole()- used for interactive elements like button,radiobox, checkboxes, headings, lists, table
     await page.locator(".login-button").click(); 
