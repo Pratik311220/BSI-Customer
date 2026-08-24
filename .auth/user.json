@@ -12,7 +12,7 @@
     },
     {
       "name": "JSESSIONID",
-      "value": "node0ouwsph0eoj7stoemjt9a34m1670.node0",
+      "value": "node01oggxpfwwttph1t0aus9oyf5v11833.node0",
       "domain": "test.ergo.bsi.cloud",
       "path": "/bsicrm/",
       "expires": -1,
@@ -25,7 +25,7 @@
       "value": "de-DE",
       "domain": "test.ergo.bsi.cloud",
       "path": "/bsicrm",
-      "expires": 1790142202.281764,
+      "expires": 1790161842.95557,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
@@ -35,7 +35,7 @@
       "value": "bsi",
       "domain": "test.ergo.bsi.cloud",
       "path": "/bsicrm",
-      "expires": 1790142202.281934,
+      "expires": 1790161842.955657,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
