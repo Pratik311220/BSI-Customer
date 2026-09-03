@@ -7,7 +7,7 @@ test.describe('Authentication Flow', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
   test.beforeEach(async ({ loginPage }) => {
-    //page.goto(process.env.DASHBOARD_URL!)
+    
     await loginPage.navigateTo('');
 
   });
