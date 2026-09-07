@@ -25,12 +25,17 @@ export class HomePage extends BasePage{
     }
 
     async navigateToDashboard() {
-    const dashboardUrl = process.env.DASHBOARD_URL_FAIT;
-    if (!dashboardUrl) {
-      throw new Error('DASHBOARD_URL is not set in .env — check your environment configuration.');
+        const environmentName = (process.env.TEST_ENV || 'fait').trim().toLowerCase();
+        const dashboardUrl =
+        process.env[`DASHBOARD_URL_${environmentName}`] ||
+        process.env[`DASHBOARD_URL_${environmentName.toUpperCase()}`] ||
+        process.env.DASHBOARD_URL_FAIT;
+
+        if (!dashboardUrl) {
+        throw new Error('DASHBOARD_URL is not set in .env — check your environment configuration.');
+        }
+        await this.navigateTo(dashboardUrl);
     }
-    await this.navigateTo(dashboardUrl); // reuses BasePage.navigateTo, which already does waitUntil: 'domcontentloaded'
-  }
 
     async verifyWelcomeMessage(expectedName?: string) {
     if (expectedName) {
