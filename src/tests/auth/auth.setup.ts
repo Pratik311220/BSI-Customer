@@ -13,6 +13,11 @@ setup.describe('Authentication Setup', () => {
       await loginPage.navigateTo('');
     });
 
+    // await setup.step('Log browser info', async () => {
+    //   const userAgent = await page.evaluate(() => navigator.userAgent);
+    //   console.log('Running with User-Agent:', userAgent);
+    // });
+
     await setup.step('Perform login', async () => {
       await loginPage.login();
     });
@@ -26,8 +31,8 @@ setup.describe('Authentication Setup', () => {
       fs.mkdirSync(path.dirname(authFile), { recursive: true });
       await page.context().storageState({ path: authFile });
 
-      const sessionStorage = await page.evaluate(() => JSON.stringify(window.sessionStorage));
-      fs.writeFileSync(sessionStorageFile, sessionStorage);
+      // const sessionStorage = await page.evaluate(() => JSON.stringify(window.sessionStorage));
+      // fs.writeFileSync(sessionStorageFile, sessionStorage);
     });
   });
 });

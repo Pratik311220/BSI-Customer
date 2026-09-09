@@ -2,8 +2,8 @@
   "cookies": [
     {
       "name": "BSICRM_ID",
-      "value": "356e963d6d6e713678f2956ed1630800|af5aea422a278c026860b138f97577c2",
-      "domain": "test.ergo.bsi.cloud",
+      "value": "8ba79047ac815a3d2034796d3e82be91|7b40675096c0433072141085acdcf896",
+      "domain": "int.ergo.bsi.cloud",
       "path": "/bsicrm/",
       "expires": -1,
       "httpOnly": true,
@@ -12,8 +12,8 @@
     },
     {
       "name": "JSESSIONID",
-      "value": "node0ouwsph0eoj7stoemjt9a34m1670.node0",
-      "domain": "test.ergo.bsi.cloud",
+      "value": "node04qqi0y9m40eegnudaymeqeic205.node0",
+      "domain": "int.ergo.bsi.cloud",
       "path": "/bsicrm/",
       "expires": -1,
       "httpOnly": true,
@@ -23,9 +23,9 @@
     {
       "name": "scout.preferredLocale",
       "value": "de-DE",
-      "domain": "test.ergo.bsi.cloud",
+      "domain": "int.ergo.bsi.cloud",
       "path": "/bsicrm",
-      "expires": 1790142202.281764,
+      "expires": 1791032420.081044,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
@@ -33,9 +33,9 @@
     {
       "name": "scout.ui.theme",
       "value": "bsi",
-      "domain": "test.ergo.bsi.cloud",
+      "domain": "int.ergo.bsi.cloud",
       "path": "/bsicrm",
-      "expires": 1790142202.281934,
+      "expires": 1791032420.081177,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"

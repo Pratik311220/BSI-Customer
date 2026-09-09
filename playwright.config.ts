@@ -5,7 +5,7 @@ import * as path from 'path';
 // Load environment variables from .env file
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 
-const testEnv = process.env.TEST_ENV?.trim().toLowerCase() || 'fait';
+const testEnv = process.env.TEST_ENV?.trim().toLowerCase() || 'abn';
 console.log(`Running tests against environment: ${testEnv}`); 
 
 function getBaseURL(envName: string) {
@@ -15,7 +15,7 @@ function getBaseURL(envName: string) {
     case 'fait':
       return process.env.BASE_URL_FAIT || 'https://test.ergo.bsi.cloud/bsicrm/login';
     default:
-      return process.env.BASE_URL || 'https://example.com';
+      return process.env.BASE_URL || 'https://test.ergo.bsi.cloud/bsicrm';
   }
 }
 
@@ -77,13 +77,27 @@ export default defineConfig({
     {
       name: 'setup',
       testMatch: /auth\.setup\.ts/,
+       use: {
+          ...devices['Desktop Edge'],
+          channel: 'msedge',
+        },
     },
 
+    // {
+    //   name: 'chromium',
+    //   use: {
+    //     ...devices['Desktop Chrome'],
+    //     storageState: '.auth/user.json',
+    //   },
+    //   dependencies: ['setup'],
+    // },
+
     {
-      name: 'chromium',
+      name: 'edge',
       use: {
-        ...devices['Desktop Chrome'],
-        storageState: '.auth/user.json',
+        ...devices['Desktop Edge'],
+        channel: 'msedge',
+        storageState: '.auth/user.json', // reuse saved login state
       },
       dependencies: ['setup'],
     },
